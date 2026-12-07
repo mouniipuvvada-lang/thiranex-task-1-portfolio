@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,35 +6,141 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Technical and professional skills of Mounica Puvvada.">
   <meta name="author" content="Mounica Puvvada">
+  <meta name="theme-color" content="#f5f7fb">
   <title>Skills | Mounica Puvvada</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="logo" href="index.html" aria-label="Mounica Puvvada home">MP<span>.</span></a>
-    <nav aria-label="Main navigation"><ul class="nav-list">
-      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html" aria-current="page">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li>
-    </ul></nav>
-  </div></header>
-  <main id="main-content" class="container page-main">
-    <header class="page-heading"><p class="eyebrow">WHAT I CAN DO</p><h1>My Skills</h1><p>Skills I have developed through coursework, practice, and projects.</p></header>
-    <div class="card-grid">
-      <section class="content-card" aria-labelledby="technical-title">
-        <h2 id="technical-title">Technical Skills</h2>
-        <ul class="skill-list"><li>Python</li><li>Data Analytics</li><li>Machine Learning – fundamentals</li><li>HTML5</li><li>CSS – fundamentals</li><li>R Programming – fundamentals</li></ul>
-      </section>
-      <section class="content-card" aria-labelledby="professional-title">
-        <h2 id="professional-title">Professional Skills</h2>
-        <ul class="skill-list"><li>Problem-solving</li><li>Verbal communication</li><li>Teamwork</li><li>Time management</li><li>Active listening</li><li>Continuous learning</li></ul>
-      </section>
-      <section class="content-card" aria-labelledby="languages-title">
-        <h2 id="languages-title">Languages</h2>
-        <ul class="skill-list"><li>English</li><li>Telugu</li><li>Hindi</li><li>Tamil</li></ul>
-      </section>
+
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="logo" href="index.html" aria-label="Mounica Puvvada home">
+        MP<span>.</span>
+      </a>
+
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html" aria-current="page">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle"
+          type="button" aria-label="Switch to dark mode"
+          aria-pressed="false">
+          🌙 Dark
+        </button>
+      </div>
+
     </div>
-    <p class="note"><strong>Note:</strong> Update this page whenever you learn a new tool or technology. Keep the skill levels accurate to your current experience.</p>
+  </header>
+
+  <main id="main-content" class="container page-main">
+
+    <header class="page-heading">
+      <p class="eyebrow">WHAT I CAN DO</p>
+      <h1>My Skills</h1>
+      <p>Skills I have developed through coursework, practice, and projects.</p>
+    </header>
+
+    <div class="card-grid skills-grid">
+
+      <section class="content-card skill-card" aria-labelledby="technical-title">
+        <div class="skill-icon" aria-hidden="true">💻</div>
+        <h2 id="technical-title">Technical Skills</h2>
+
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>Data Analytics</li>
+          <li>Machine Learning – fundamentals</li>
+          <li>HTML5</li>
+          <li>CSS – fundamentals</li>
+          <li>R Programming – fundamentals</li>
+        </ul>
+      </section>
+
+      <section class="content-card skill-card" aria-labelledby="professional-title">
+        <div class="skill-icon" aria-hidden="true">🤝</div>
+        <h2 id="professional-title">Professional Skills</h2>
+
+        <ul class="skill-list">
+          <li>Problem-solving</li>
+          <li>Verbal communication</li>
+          <li>Teamwork</li>
+          <li>Time management</li>
+          <li>Active listening</li>
+          <li>Continuous learning</li>
+        </ul>
+      </section>
+
+      <section class="content-card skill-card" aria-labelledby="languages-title">
+        <div class="skill-icon" aria-hidden="true">🌐</div>
+        <h2 id="languages-title">Languages</h2>
+
+        <ul class="skill-list">
+          <li>English</li>
+          <li>Telugu</li>
+          <li>Hindi</li>
+          <li>Tamil</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="note">
+      <strong>Continuous Learning:</strong>
+      I believe in improving my technical and professional
+      skills through regular practice, learning, and
+      hands-on projects.
+    </div>
+
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><p>© 2026 Mounica Puvvada. All rights reserved.</p><p>Designed with semantic HTML5 and accessibility in mind.</p></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mounica Puvvada. All rights reserved.</p>
+      <p>Designed with semantic HTML5 and accessibility in mind.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeButton.textContent = "☀️ Light";
+      themeButton.setAttribute("aria-label", "Switch to light mode");
+      themeButton.setAttribute("aria-pressed", "true");
+    }
+
+    themeButton.addEventListener("click", function () {
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+        themeButton.textContent = "🌙 Dark";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+        themeButton.setAttribute("aria-pressed", "false");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        themeButton.textContent = "☀️ Light";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+        themeButton.setAttribute("aria-pressed", "true");
+      }
+    });
+  </script>
+
 </body>
 </html>

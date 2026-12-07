@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,36 +11,123 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="logo" href="index.html" aria-label="Mounica Puvvada home">MP<span>.</span></a>
-    <nav aria-label="Main navigation"><ul class="nav-list">
-      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html" aria-current="page">Contact</a></li>
-    </ul></nav>
-  </div></header>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="Mounica Puvvada home">MP<span>.</span></a>
+
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+          🌙 Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
   <main id="main-content" class="container page-main">
-    <header class="page-heading"><p class="eyebrow">SAY HELLO</p><h1>Contact Me</h1><p>Use the form below to write a message.</p></header>
+    <header class="page-heading">
+      <p class="eyebrow">SAY HELLO</p>
+      <h1>Contact Me</h1>
+      <p>Use the form below to write a message.</p>
+    </header>
+
     <div class="contact-layout">
       <section class="content-card" aria-labelledby="contact-form-title">
         <h2 id="contact-form-title">Send a Message</h2>
+
         <form class="contact-form" action="#" method="get">
-          <div class="form-field"><label for="full-name">Full name <span aria-hidden="true">*</span></label><input type="text" id="full-name" name="name" autocomplete="name" required></div>
-          <div class="form-field"><label for="email">Email address <span aria-hidden="true">*</span></label><input type="email" id="email" name="email" autocomplete="email" required></div>
-          <div class="form-field"><label for="subject">Subject</label><input type="text" id="subject" name="subject"></div>
-          <div class="form-field"><label for="message">Message <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="6" required></textarea></div>
-          <p class="form-hint">Fields marked with * are required. This demonstration form does not send or store messages yet.</p>
+          <div class="form-field">
+            <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+            <input type="text" id="full-name" name="name" autocomplete="name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject">
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <p class="form-hint">
+            Fields marked with * are required. This demonstration form does not send or store messages yet.
+          </p>
+
           <button class="button" type="submit">Submit form</button>
         </form>
       </section>
+
       <aside class="content-card contact-aside" aria-labelledby="contact-info-title">
         <h2 id="contact-info-title">Contact Information</h2>
         <p>You can add your professional contact details here.</p>
+
         <p><strong>Location:</strong><br>Andhra Pradesh, India</p>
-        <p><strong>LinkedIn:</strong><br><a class="text-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Visit LinkedIn</a></p>
-        <p><strong>GitHub:</strong><br><a class="text-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Visit GitHub</a></p>
-        <p class="form-hint">Replace the general LinkedIn and GitHub links with your own profile URLs before submission.</p>
+
+        <p>
+          <strong>LinkedIn:</strong><br>
+          <a class="text-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Visit LinkedIn</a>
+        </p>
+
+        <p>
+          <strong>GitHub:</strong><br>
+          <a class="text-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </p>
+
+        <p class="form-hint">
+          Replace the general LinkedIn and GitHub links with your own profile URLs before submission.
+        </p>
       </aside>
     </div>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><p>© 2026 Mounica Puvvada. All rights reserved.</p><p>Designed with semantic HTML5 and accessibility in mind.</p></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mounica Puvvada. All rights reserved.</p>
+      <p>Designed with semantic HTML5 and accessibility in mind.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️ Light Mode";
+      themeToggle.setAttribute("aria-label", "Switch to light mode");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+        themeToggle.textContent = "🌙 Dark Mode";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        themeToggle.textContent = "☀️ Light Mode";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+      }
+    });
+  </script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,50 +6,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learn about Mounica Puvvada, an Artificial Intelligence and Data Science student.">
   <meta name="author" content="Mounica Puvvada">
+  <meta name="theme-color" content="#f5f7fb">
   <title>About | Mounica Puvvada</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="Mounica Puvvada home">MP<span>.</span></a>
-      <nav aria-label="Main navigation"><ul class="nav-list">
-        <li><a href="index.html">Home</a></li><li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li><li><a href="contact.html">Contact</a></li>
-      </ul></nav>
+
+      <a class="logo" href="index.html" aria-label="Mounica Puvvada home">
+        MP<span>.</span>
+      </a>
+
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle"
+          type="button" aria-label="Switch to dark mode"
+          aria-pressed="false">
+          🌙 Dark
+        </button>
+      </div>
+
     </div>
   </header>
+
   <main id="main-content" class="container page-main">
-    <header class="page-heading"><p class="eyebrow">GET TO KNOW ME</p><h1>About Me</h1><p>A little background about my education and interests.</p></header>
+
+    <header class="page-heading">
+      <p class="eyebrow">GET TO KNOW ME</p>
+      <h1>About Me</h1>
+      <p>A little background about my education and interests.</p>
+    </header>
+
     <section class="content-card" aria-labelledby="profile-title">
       <h2 id="profile-title">My Profile</h2>
-      <p>My name is Mounica Puvvada. I am a B.Tech student specializing in Artificial Intelligence and Data Science. I am interested in understanding how technology and data can be used to solve real-world problems.</p>
-      <p>I consider myself a quick learner with problem-solving, communication, and teamwork skills. I believe in continuous learning and improving my technical knowledge through hands-on practice.</p>
+
+      <p>
+        My name is Mounica Puvvada. I am a B.Tech student
+        specializing in Artificial Intelligence and Data Science.
+        I am interested in understanding how technology and data
+        can be used to solve real-world problems.
+      </p>
+
+      <p>
+        I consider myself a quick learner with problem-solving,
+        communication, and teamwork skills. I believe in continuous
+        learning and improving my technical knowledge through
+        hands-on practice.
+      </p>
     </section>
+
     <section class="content-card" aria-labelledby="education-title">
       <h2 id="education-title">Education</h2>
+
       <article class="timeline-item">
         <h3>B.Tech – Artificial Intelligence and Data Science</h3>
-        <p class="muted">Lingaya's Institute of Management and Technology, Vijayawada</p>
+        <p class="muted">
+          Lingaya's Institute of Management and Technology, Vijayawada
+        </p>
         <p>September 2023 – Present</p>
       </article>
+
       <article class="timeline-item">
         <h3>Intermediate – MPC</h3>
-        <p class="muted">A.G &amp; S.G Siddhartha Junior College, Vuyyuru</p>
+        <p class="muted">
+          A.G &amp; S.G Siddhartha Junior College, Vuyyuru
+        </p>
         <p>August 2021 – May 2023 | 70%</p>
       </article>
+
       <article class="timeline-item">
         <h3>SSC</h3>
         <p class="muted">Flora EM School, Vuyyuru</p>
         <p>March 2020 – March 2021 | 98%</p>
       </article>
     </section>
+
     <section class="content-card" aria-labelledby="interests-title">
       <h2 id="interests-title">Areas of Interest</h2>
-      <ul class="tag-list"><li>Artificial Intelligence</li><li>Machine Learning</li><li>Data Analytics</li><li>Web Development</li></ul>
+
+      <ul class="tag-list">
+        <li>Artificial Intelligence</li>
+        <li>Machine Learning</li>
+        <li>Data Analytics</li>
+        <li>Web Development</li>
+      </ul>
     </section>
+
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><p>© 2026 Mounica Puvvada. All rights reserved.</p><p>Designed with semantic HTML5 and accessibility in mind.</p></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mounica Puvvada. All rights reserved.</p>
+      <p>Designed with semantic HTML5 and accessibility in mind.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeButton.textContent = "☀️ Light";
+      themeButton.setAttribute("aria-label", "Switch to light mode");
+      themeButton.setAttribute("aria-pressed", "true");
+    }
+
+    themeButton.addEventListener("click", function () {
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+        themeButton.textContent = "🌙 Dark";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+        themeButton.setAttribute("aria-pressed", "false");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        themeButton.textContent = "☀️ Light";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+        themeButton.setAttribute("aria-pressed", "true");
+      }
+    });
+  </script>
+
 </body>
 </html>

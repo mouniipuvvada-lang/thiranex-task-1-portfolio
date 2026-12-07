@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,38 +6,149 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Academic and practice projects by Mounica Puvvada.">
   <meta name="author" content="Mounica Puvvada">
+  <meta name="theme-color" content="#f5f7fb">
   <title>Projects | Mounica Puvvada</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header"><div class="container header-inner">
-    <a class="logo" href="index.html" aria-label="Mounica Puvvada home">MP<span>.</span></a>
-    <nav aria-label="Main navigation"><ul class="nav-list">
-      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="skills.html">Skills</a></li><li><a href="projects.html" aria-current="page">Projects</a></li><li><a href="contact.html">Contact</a></li>
-    </ul></nav>
-  </div></header>
-  <main id="main-content" class="container page-main">
-    <header class="page-heading"><p class="eyebrow">MY WORK</p><h1>Projects</h1><p>A selection of academic and practical projects.</p></header>
-    <div class="project-grid">
-      <article class="content-card project-card">
-        <p class="project-number">PROJECT 01</p><h2>AI-Based Book Recommendation System</h2>
-        <p>A recommendation system concept that suggests books based on a user's interests and preferences.</p>
-        <p class="project-meta"><strong>Focus:</strong> Artificial Intelligence and recommendation concepts</p>
-      </article>
-      <article class="content-card project-card">
-        <p class="project-number">PROJECT 02</p><h2>Stock Market Data Analysis and Visualization</h2>
-        <p>An analysis project focused on exploring stock market data, identifying trends and patterns, and presenting insights through visualizations.</p>
-        <p class="project-meta"><strong>Focus:</strong> R Programming and Data Analysis</p>
-      </article>
-      <article class="content-card project-card">
-        <p class="project-number">PROJECT 03</p><h2>SmartERP – AI-Powered Business Management System</h2>
-        <p>A business management system concept that brings key ERP activities such as dashboard monitoring, inventory, sales, expenses, and reports into one application, with an AI business assistant concept.</p>
-        <p class="project-meta"><strong>Focus:</strong> ERP and AI-enabled business workflows</p>
-      </article>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">MP<span>.</span></a>
+
+      <div class="header-actions">
+        <nav aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html" aria-current="page">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" id="theme-toggle"
+          type="button" aria-label="Switch to dark mode"
+          aria-pressed="false">🌙 Dark</button>
+      </div>
     </div>
-    <p class="note">Add repository or live-demo links to a project only after you have checked that the links are public and working.</p>
+  </header>
+
+  <main id="main-content" class="container page-main">
+
+    <header class="page-heading">
+      <p class="eyebrow">MY WORK &amp; ACHIEVEMENTS</p>
+      <h1>My Projects</h1>
+      <p>Exploring ideas and building practical solutions through technology.</p>
+    </header>
+
+    <section class="project-grid" aria-label="My projects">
+
+      <article class="content-card project-card">
+        <div class="project-icon" aria-hidden="true">📚</div>
+        <p class="project-number">PROJECT 01</p>
+        <h2>AI-Based Book Recommendation System</h2>
+        <p>
+          A recommendation system concept that suggests books
+          based on a user's interests and preferences.
+        </p>
+        <p class="project-meta">
+          <strong>Focus:</strong> Artificial Intelligence and recommendation concepts
+        </p>
+        <ul class="tag-list">
+          <li>AI</li>
+          <li>Recommendations</li>
+        </ul>
+      </article>
+
+      <article class="content-card project-card">
+        <div class="project-icon" aria-hidden="true">📊</div>
+        <p class="project-number">PROJECT 02</p>
+        <h2>Stock Market Data Analysis and Visualization</h2>
+        <p>
+          An analysis project focused on exploring stock market
+          data, identifying trends and patterns, and presenting
+          insights through visualizations.
+        </p>
+        <p class="project-meta">
+          <strong>Focus:</strong> R Programming and Data Analysis
+        </p>
+        <ul class="tag-list">
+          <li>R Programming</li>
+          <li>Data Analysis</li>
+        </ul>
+      </article>
+
+      <article class="content-card project-card">
+        <div class="project-icon" aria-hidden="true">🏢</div>
+        <p class="project-number">PROJECT 03</p>
+        <h2>SmartERP – AI-Powered Business Management System</h2>
+        <p>
+          A business management system concept that brings key
+          ERP activities such as dashboard monitoring, inventory,
+          sales, expenses, and reports into one application,
+          with an AI business assistant concept.
+        </p>
+        <p class="project-meta">
+          <strong>Focus:</strong> ERP and AI-enabled business workflows
+        </p>
+        <ul class="tag-list">
+          <li>ERP</li>
+          <li>AI</li>
+          <li>Business Management</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <div class="note">
+      <strong>My Learning Journey:</strong>
+      Each project helps me improve my technical knowledge,
+      creativity, and problem-solving abilities.
+    </div>
+
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><p>© 2026 Mounica Puvvada. All rights reserved.</p><p>Designed with semantic HTML5 and accessibility in mind.</p></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Mounica Puvvada. All rights reserved.</p>
+      <p>Designed with semantic HTML5 and accessibility in mind.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeButton = document.getElementById("theme-toggle");
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeButton.textContent = "☀️ Light";
+      themeButton.setAttribute("aria-label", "Switch to light mode");
+      themeButton.setAttribute("aria-pressed", "true");
+    }
+
+    themeButton.addEventListener("click", function () {
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("portfolio-theme", "light");
+        themeButton.textContent = "🌙 Dark";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+        themeButton.setAttribute("aria-pressed", "false");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("portfolio-theme", "dark");
+        themeButton.textContent = "☀️ Light";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+        themeButton.setAttribute("aria-pressed", "true");
+      }
+    });
+  </script>
+
 </body>
 </html>
